@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>MIPS | Pear107's Blog</title><meta name="author" content="Fan Li,1626104789@qq.com"><meta name="copyright" content="Fan Li"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="MIPS 架构简介MIPS（Microprocessor without Interlocked Pipeline Stages）是一种精简指令集计算机（RISC）架构，由 MIPS Technologies（原 MIPS Computer Systems）开发。MIPS 架构以其简洁、高效的设计而闻名，广泛应用于嵌入式系统、教育和一些高性能计算场景。 历史发展 1981 年：MIPS 架构由斯坦">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MIPS">
+<meta property="og:url" content="https://pear107.github.io/2024/11/10/MIPS/index.html">
+<meta property="og:site_name" content="Pear107&#39;s Blog">
+<meta property="og:description" content="MIPS 架构简介MIPS（Microprocessor without Interlocked Pipeline Stages）是一种精简指令集计算机（RISC）架构，由 MIPS Technologies（原 MIPS Computer Systems）开发。MIPS 架构以其简洁、高效的设计而闻名，广泛应用于嵌入式系统、教育和一些高性能计算场景。 历史发展 1981 年：MIPS 架构由斯坦">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg">
+<meta property="article:published_time" content="2024-11-10T07:28:57.000Z">
+<meta property="article:modified_time" content="2026-12-09T14:13:32.167Z">
+<meta property="article:author" content="Fan Li">
+<meta property="article:tag" content="MIPS">
+<meta property="article:tag" content="指令集">
+<meta property="article:tag" content="汇编语言">
+<meta property="article:tag" content="计算机组成">
+<meta property="article:tag" content="通用寄存器">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg"><link rel="shortcut icon" href="/img/logo.svg"><link rel="canonical" href="https://pear107.github.io/2024/11/10/MIPS/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: Fan Li","link":"链接: ","source":"来源: Pear107's Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'MIPS',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-09 22:13:32'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = url => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      link.onload = () => resolve()
+      link.onerror = () => reject()
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/background.css"><meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="Pear107's Blog" type="application/atom+xml">
+<style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/wallhaven-m927y9.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="Pear107's Blog"><span class="site-name">Pear107's Blog</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">MIPS</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-11-10T07:28:57.000Z" title="发表于 2024-11-10 15:28:57">2024-11-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-09T14:13:32.167Z" title="更新于 2026-12-09 22:13:32">2026-12-09</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/">计算机基础</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90/">计算机组成</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="MIPS"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="MIPS-架构简介"><a href="#MIPS-架构简介" class="headerlink" title="MIPS 架构简介"></a>MIPS 架构简介</h2><p>MIPS（Microprocessor without Interlocked Pipeline Stages）是一种精简指令集计算机（RISC）架构，由 MIPS Technologies（原 MIPS Computer Systems）开发。MIPS 架构以其简洁、高效的设计而闻名，广泛应用于嵌入式系统、教育和一些高性能计算场景。</p>
+<h2 id="历史发展"><a href="#历史发展" class="headerlink" title="历史发展"></a>历史发展</h2><ul>
+<li><strong>1981 年</strong>：MIPS 架构由斯坦福大学的 John Hennessy 教授领导的团队开发，作为 RISC 概念的早期实现。</li>
+<li><strong>1984 年</strong>：MIPS Computer Systems 公司成立，开始商业化 MIPS 处理器。</li>
+<li><strong>1986 年</strong>：发布第一款商业 MIPS 处理器 R2000。</li>
+<li><strong>1990 年代</strong>：MIPS 在工作站和服务器市场取得成功，与 DEC Alpha 和 HP PA-RISC 竞争。</li>
+<li><strong>2000 年代</strong>：MIPS 转向嵌入式市场，成为移动设备和网络设备的首选架构。</li>
+<li><strong>2013 年</strong>：MIPS Technologies 被 Imagination Technologies 收购。</li>
+<li><strong>2021 年</strong>：Wave Computing 收购 Imagination Technologies，继续发展 MIPS 架构。</li>
+</ul>
+<h2 id="MIPS-架构特点"><a href="#MIPS-架构特点" class="headerlink" title="MIPS 架构特点"></a>MIPS 架构特点</h2><h3 id="RISC-设计原则"><a href="#RISC-设计原则" class="headerlink" title="RISC 设计原则"></a>RISC 设计原则</h3><p>MIPS 遵循 RISC 哲学，强调：</p>
+<ul>
+<li><strong>固定长度指令</strong>：所有指令都是 32 位，便于流水线处理。</li>
+<li><strong>加载&#x2F;存储架构</strong>：只有加载和存储指令可以访问内存，其他操作在寄存器间进行。</li>
+<li><strong>大量通用寄存器</strong>：32 个通用寄存器，提供高效的数据操作。</li>
+<li><strong>简单寻址模式</strong>：主要使用基址+偏移量寻址。</li>
+</ul>
+<h3 id="主要特性"><a href="#主要特性" class="headerlink" title="主要特性"></a>主要特性</h3><ul>
+<li><strong>32 位和 64 位版本</strong>：MIPS32 和 MIPS64 架构。</li>
+<li><strong>字节序</strong>：支持大端序和小端序。</li>
+<li><strong>分支延迟槽</strong>：分支指令后有一条指令总是执行。</li>
+<li><strong>异常处理</strong>：完善的异常和中断机制。</li>
+</ul>
+<h2 id="指令集概述"><a href="#指令集概述" class="headerlink" title="指令集概述"></a>指令集概述</h2><p>MIPS 指令集分为几类：</p>
+<h3 id="算术和逻辑指令"><a href="#算术和逻辑指令" class="headerlink" title="算术和逻辑指令"></a>算术和逻辑指令</h3><ul>
+<li><code>add</code>, <code>sub</code>：加法、减法</li>
+<li><code>and</code>, <code>or</code>, <code>xor</code>：逻辑运算</li>
+<li><code>sll</code>, <code>srl</code>：移位操作</li>
+</ul>
+<h3 id="加载和存储指令"><a href="#加载和存储指令" class="headerlink" title="加载和存储指令"></a>加载和存储指令</h3><ul>
+<li><code>lw</code>：加载字（32 位）</li>
+<li><code>sw</code>：存储字</li>
+<li><code>lb</code>, <code>sb</code>：加载&#x2F;存储字节</li>
+</ul>
+<h3 id="分支和跳转指令"><a href="#分支和跳转指令" class="headerlink" title="分支和跳转指令"></a>分支和跳转指令</h3><ul>
+<li><code>beq</code>, <code>bne</code>：条件分支</li>
+<li><code>j</code>, <code>jal</code>：无条件跳转和函数调用</li>
+</ul>
+<h3 id="其他指令"><a href="#其他指令" class="headerlink" title="其他指令"></a>其他指令</h3><ul>
+<li><code>syscall</code>：系统调用</li>
+<li><code>nop</code>：空操作</li>
+</ul>
+<h2 id="寄存器结构"><a href="#寄存器结构" class="headerlink" title="寄存器结构"></a>寄存器结构</h2><p>MIPS 架构有 32 个通用寄存器，每个 32 位（MIPS32）或 64 位（MIPS64）：</p>
+<table>
+<thead>
+<tr>
+<th>寄存器</th>
+<th>名称</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$0</td>
+<td>$zero</td>
+<td>始终为 0</td>
+</tr>
+<tr>
+<td>$1</td>
+<td>$at</td>
+<td>汇编器临时使用</td>
+</tr>
+<tr>
+<td>$2-$3</td>
+<td>$v0-$v1</td>
+<td>函数返回值</td>
+</tr>
+<tr>
+<td>$4-$7</td>
+<td>$a0-$a3</td>
+<td>函数参数</td>
+</tr>
+<tr>
+<td>$8-$15</td>
+<td>$t0-$t7</td>
+<td>临时寄存器</td>
+</tr>
+<tr>
+<td>$16-$23</td>
+<td>$s0-$s7</td>
+<td>保存寄存器</td>
+</tr>
+<tr>
+<td>$24-$25</td>
+<td>$t8-$t9</td>
+<td>临时寄存器</td>
+</tr>
+<tr>
+<td>$26-$27</td>
+<td>$k0-$k1</td>
+<td>内核使用</td>
+</tr>
+<tr>
+<td>$28</td>
+<td>$gp</td>
+<td>全局指针</td>
+</tr>
+<tr>
+<td>$29</td>
+<td>$sp</td>
+<td>栈指针</td>
+</tr>
+<tr>
+<td>$30</td>
+<td>$fp</td>
+<td>帧指针</td>
+</tr>
+<tr>
+<td>$31</td>
+<td>$ra</td>
+<td>返回地址</td>
+</tr>
+</tbody></table>
+<p>此外，还有特殊寄存器如程序计数器（PC）、状态寄存器等。</p>
+<h2 id="内存模型"><a href="#内存模型" class="headerlink" title="内存模型"></a>内存模型</h2><p>MIPS 使用字节寻址的内存模型：</p>
+<ul>
+<li><strong>字</strong>：4 字节（32 位）</li>
+<li><strong>半字</strong>：2 字节</li>
+<li><strong>字节</strong>：1 字节</li>
+</ul>
+<p>内存布局通常包括：</p>
+<ul>
+<li><strong>代码段</strong>：存放指令</li>
+<li><strong>数据段</strong>：存放全局变量</li>
+<li><strong>堆</strong>：动态分配内存</li>
+<li><strong>栈</strong>：函数调用栈</li>
+</ul>
+<h2 id="MIPS-汇编语言示例"><a href="#MIPS-汇编语言示例" class="headerlink" title="MIPS 汇编语言示例"></a>MIPS 汇编语言示例</h2><h3 id="Hello-World-程序"><a href="#Hello-World-程序" class="headerlink" title="Hello World 程序"></a>Hello World 程序</h3><figure class="highlight mips"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">.data</span></span><br><span class="line"><span class="symbol">    msg:</span> .asciiz <span class="string">&quot;Hello, World!\n&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="meta">.text</span></span><br><span class="line">    .globl main</span><br><span class="line"><span class="symbol">main:</span></span><br><span class="line">    li $<span class="built_in">v0</span>, <span class="number">4</span>          <span class="comment"># 系统调用：打印字符串</span></span><br><span class="line">    la $<span class="built_in">a0</span>, msg        <span class="comment"># 字符串地址</span></span><br><span class="line">    <span class="keyword">syscall</span></span><br><span class="line"><span class="keyword"></span></span><br><span class="line">    li $<span class="built_in">v0</span>, <span class="number">10</span>         <span class="comment"># 系统调用：退出</span></span><br><span class="line">    <span class="keyword">syscall</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="简单循环"><a href="#简单循环" class="headerlink" title="简单循环"></a>简单循环</h3><figure class="highlight mips"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">.text</span></span><br><span class="line">    .globl main</span><br><span class="line"><span class="symbol">main:</span></span><br><span class="line">    li $<span class="built_in">t0</span>, <span class="number">0</span>          <span class="comment"># 初始化计数器</span></span><br><span class="line">    li $<span class="built_in">t1</span>, <span class="number">10</span>         <span class="comment"># 循环次数</span></span><br><span class="line"><span class="symbol"></span></span><br><span class="line"><span class="symbol">loop:</span></span><br><span class="line">    <span class="keyword">beq </span>$<span class="built_in">t0</span>, $<span class="built_in">t1</span>, end  <span class="comment"># 如果计数器等于 10，退出循环</span></span><br><span class="line">    <span class="keyword">addi </span>$<span class="built_in">t0</span>, $<span class="built_in">t0</span>, <span class="number">1</span>   <span class="comment"># 计数器加 1</span></span><br><span class="line">    <span class="keyword">j </span>loop             <span class="comment"># 跳转回循环开始</span></span><br><span class="line"><span class="symbol"></span></span><br><span class="line"><span class="symbol">end:</span></span><br><span class="line">    li $<span class="built_in">v0</span>, <span class="number">10</span>         <span class="comment"># 退出</span></span><br><span class="line">    <span class="keyword">syscall</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="MIPS-在现代计算中的应用"><a href="#MIPS-在现代计算中的应用" class="headerlink" title="MIPS 在现代计算中的应用"></a>MIPS 在现代计算中的应用</h2><h3 id="嵌入式系统"><a href="#嵌入式系统" class="headerlink" title="嵌入式系统"></a>嵌入式系统</h3><p>MIPS 广泛用于路由器、交换机、网络设备和消费电子产品：</p>
+<ul>
+<li><strong>网络设备</strong>：思科的许多路由器使用 MIPS 处理器</li>
+<li><strong>游戏机</strong>：任天堂 64 和 PlayStation 使用 MIPS 变体</li>
+<li><strong>智能手机</strong>：早期 Android 设备使用 MIPS 处理器</li>
+</ul>
+<h3 id="教育领域"><a href="#教育领域" class="headerlink" title="教育领域"></a>教育领域</h3><p>MIPS 架构在计算机体系结构课程中非常流行：</p>
+<ul>
+<li><strong>教学工具</strong>：MIPS 汇编语言简单，适合学习计算机组织原理</li>
+<li><strong>模拟器</strong>：SPIM、MARS 等工具用于教学和实验</li>
+</ul>
+<h3 id="高性能计算"><a href="#高性能计算" class="headerlink" title="高性能计算"></a>高性能计算</h3><p>虽然不如 x86 流行，MIPS 仍在某些 HPC 应用中使用：</p>
+<ul>
+<li><strong>超级计算机</strong>：一些中国超级计算机使用 MIPS 处理器</li>
+<li><strong>专用处理器</strong>：在特定领域如信号处理中应用</li>
+</ul>
+<h2 id="MIPS-与其他架构的比较"><a href="#MIPS-与其他架构的比较" class="headerlink" title="MIPS 与其他架构的比较"></a>MIPS 与其他架构的比较</h2><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>MIPS</th>
+<th>x86</th>
+<th>ARM</th>
+<th>RISC-V</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指令长度</td>
+<td>固定 32 位</td>
+<td>可变</td>
+<td>固定 32 位</td>
+<td>固定 32 位</td>
+</tr>
+<tr>
+<td>寄存器数量</td>
+<td>32</td>
+<td>16</td>
+<td>16</td>
+<td>32</td>
+</tr>
+<tr>
+<td>设计哲学</td>
+<td>RISC</td>
+<td>CISC</td>
+<td>RISC</td>
+<td>RISC</td>
+</tr>
+<tr>
+<td>功耗</td>
+<td>中等</td>
+<td>高</td>
+<td>低</td>
+<td>低</td>
+</tr>
+<tr>
+<td>应用领域</td>
+<td>嵌入式、教育</td>
+<td>桌面、服务器</td>
+<td>移动、嵌入式</td>
+<td>嵌入式、学术</td>
+</tr>
+</tbody></table>
+<h2 id="MIPS-的优势和局限性"><a href="#MIPS-的优势和局限性" class="headerlink" title="MIPS 的优势和局限性"></a>MIPS 的优势和局限性</h2><h3 id="优势"><a href="#优势" class="headerlink" title="优势"></a>优势</h3><ul>
+<li><strong>简单性</strong>：指令集简洁，易于学习和实现</li>
+<li><strong>性能</strong>：高效的流水线设计</li>
+<li><strong>可扩展性</strong>：从 32 位到 64 位，从单核到多核</li>
+<li><strong>开源</strong>：部分实现是开源的</li>
+</ul>
+<h3 id="局限性"><a href="#局限性" class="headerlink" title="局限性"></a>局限性</h3><ul>
+<li><strong>市场份额</strong>：在桌面和服务器市场不如 x86 和 ARM 流行</li>
+<li><strong>生态系统</strong>：软件和工具支持不如主流架构丰富</li>
+<li><strong>向后兼容</strong>：不同版本间的兼容性有时存在问题</li>
+</ul>
+<h2 id="MIPS-的未来"><a href="#MIPS-的未来" class="headerlink" title="MIPS 的未来"></a>MIPS 的未来</h2><p>尽管面临竞争，MIPS 架构仍在特定领域保持活力：</p>
+<ul>
+<li><strong>物联网</strong>：低功耗 MIPS 处理器适合 IoT 设备</li>
+<li><strong>人工智能</strong>：MIPS 在边缘计算和 AI 加速器中的应用</li>
+<li><strong>学术研究</strong>：作为 RISC 架构的代表，继续在教育和研究中使用</li>
+</ul>
+<p>Wave Computing 继续开发 MIPS 架构的新版本，专注于高性能计算和 AI 应用。</p>
+<h2 id="学习资源"><a href="#学习资源" class="headerlink" title="学习资源"></a>学习资源</h2><ul>
+<li><strong>官方文档</strong>：MIPS 架构规范</li>
+<li><strong>模拟器</strong>：SPIM, MARS, QtSPIM</li>
+<li><strong>书籍</strong>：《Computer Organization and Design》 by Patterson &amp; Hennessy</li>
+<li><strong>在线课程</strong>：Coursera 和 edX 上的计算机体系结构课程</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>MIPS 架构作为 RISC 设计的经典代表，在计算机科学教育和嵌入式系统中发挥着重要作用。其简洁的设计哲学和高效的性能使其成为学习计算机体系结构的理想平台。尽管在主流市场面临挑战，MIPS 在特定领域仍保持竞争力，并继续演进以满足现代计算需求。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="http://yearr107.top">Fan Li</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://pear107.github.io/2024/11/10/MIPS/">https://pear107.github.io/2024/11/10/MIPS/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://pear107.github.io" target="_blank">Pear107's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90/">计算机组成</a><a class="post-meta__tags" href="/tags/%E6%8C%87%E4%BB%A4%E9%9B%86/">指令集</a><a class="post-meta__tags" href="/tags/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/">汇编语言</a><a class="post-meta__tags" href="/tags/MIPS/">MIPS</a><a class="post-meta__tags" href="/tags/%E9%80%9A%E7%94%A8%E5%AF%84%E5%AD%98%E5%99%A8/">通用寄存器</a></div><div class="post_share"><div class="social-share" data-image="/img/wallhaven-m927y9.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2025/09/30/Arkts-NAPI/" title="Arkts-NAPI"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">Arkts-NAPI</div></div></a></div><div class="next-post pull-right"><a href="/2024/11/10/ISA/" title="ISA"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">ISA</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2024/11/10/CPU-%E7%9C%BC%E9%87%8C%E7%9A%84-C/" title="CPU 眼里的 C"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-10</div><div class="title">CPU 眼里的 C</div></div></a></div><div><a href="/2023/10/27/Arm-%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E9%9B%86/" title="Arm 汇编指令集"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-10-27</div><div class="title">Arm 汇编指令集</div></div></a></div><div><a href="/2024/11/10/ISA/" title="ISA"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-10</div><div class="title">ISA</div></div></a></div><div><a href="/2023/03/30/x86-%E6%B1%87%E7%BC%96/" title="x86 汇编"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-30</div><div class="title">x86 汇编</div></div></a></div><div><a href="/2026/04/05/%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84%E8%AF%A6%E8%A7%A3/" title="指令集架构详解"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-05</div><div class="title">指令集架构详解</div></div></a></div><div><a href="/2026/08/12/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/" title="汇编语言"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-12</div><div class="title">汇编语言</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/logo.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Fan Li</div><div class="author-info__description">Pear107 的博客</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pear107"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/Pear107" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:1626104789@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS链接"><i class="fa fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#MIPS-%E6%9E%B6%E6%9E%84%E7%AE%80%E4%BB%8B"><span class="toc-number">1.</span> <span class="toc-text">MIPS 架构简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8E%86%E5%8F%B2%E5%8F%91%E5%B1%95"><span class="toc-number">2.</span> <span class="toc-text">历史发展</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MIPS-%E6%9E%B6%E6%9E%84%E7%89%B9%E7%82%B9"><span class="toc-number">3.</span> <span class="toc-text">MIPS 架构特点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#RISC-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99"><span class="toc-number">3.1.</span> <span class="toc-text">RISC 设计原则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BB%E8%A6%81%E7%89%B9%E6%80%A7"><span class="toc-number">3.2.</span> <span class="toc-text">主要特性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%87%E4%BB%A4%E9%9B%86%E6%A6%82%E8%BF%B0"><span class="toc-number">4.</span> <span class="toc-text">指令集概述</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%97%E6%9C%AF%E5%92%8C%E9%80%BB%E8%BE%91%E6%8C%87%E4%BB%A4"><span class="toc-number">4.1.</span> <span class="toc-text">算术和逻辑指令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A0%E8%BD%BD%E5%92%8C%E5%AD%98%E5%82%A8%E6%8C%87%E4%BB%A4"><span class="toc-number">4.2.</span> <span class="toc-text">加载和存储指令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E6%94%AF%E5%92%8C%E8%B7%B3%E8%BD%AC%E6%8C%87%E4%BB%A4"><span class="toc-number">4.3.</span> <span class="toc-text">分支和跳转指令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E6%8C%87%E4%BB%A4"><span class="toc-number">4.4.</span> <span class="toc-text">其他指令</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%84%E5%AD%98%E5%99%A8%E7%BB%93%E6%9E%84"><span class="toc-number">5.</span> <span class="toc-text">寄存器结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B"><span class="toc-number">6.</span> <span class="toc-text">内存模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MIPS-%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80%E7%A4%BA%E4%BE%8B"><span class="toc-number">7.</span> <span class="toc-text">MIPS 汇编语言示例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Hello-World-%E7%A8%8B%E5%BA%8F"><span class="toc-number">7.1.</span> <span class="toc-text">Hello World 程序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%80%E5%8D%95%E5%BE%AA%E7%8E%AF"><span class="toc-number">7.2.</span> <span class="toc-text">简单循环</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MIPS-%E5%9C%A8%E7%8E%B0%E4%BB%A3%E8%AE%A1%E7%AE%97%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8"><span class="toc-number">8.</span> <span class="toc-text">MIPS 在现代计算中的应用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F"><span class="toc-number">8.1.</span> <span class="toc-text">嵌入式系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%99%E8%82%B2%E9%A2%86%E5%9F%9F"><span class="toc-number">8.2.</span> <span class="toc-text">教育领域</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%AB%98%E6%80%A7%E8%83%BD%E8%AE%A1%E7%AE%97"><span class="toc-number">8.3.</span> <span class="toc-text">高性能计算</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MIPS-%E4%B8%8E%E5%85%B6%E4%BB%96%E6%9E%B6%E6%9E%84%E7%9A%84%E6%AF%94%E8%BE%83"><span class="toc-number">9.</span> <span class="toc-text">MIPS 与其他架构的比较</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MIPS-%E7%9A%84%E4%BC%98%E5%8A%BF%E5%92%8C%E5%B1%80%E9%99%90%E6%80%A7"><span class="toc-number">10.</span> <span class="toc-text">MIPS 的优势和局限性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%98%E5%8A%BF"><span class="toc-number">10.1.</span> <span class="toc-text">优势</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B1%80%E9%99%90%E6%80%A7"><span class="toc-number">10.2.</span> <span class="toc-text">局限性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MIPS-%E7%9A%84%E6%9C%AA%E6%9D%A5"><span class="toc-number">11.</span> <span class="toc-text">MIPS 的未来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90"><span class="toc-number">12.</span> <span class="toc-text">学习资源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">13.</span> <span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="宝可梦软锁完全指南"/></a><div class="content"><a class="title" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南">宝可梦软锁完全指南</a><time datetime="2026-08-26T03:00:00.000Z" title="发表于 2026-08-26 11:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MediaWiki完全教程"/></a><div class="content"><a class="title" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程">MediaWiki完全教程</a><time datetime="2026-08-26T02:00:00.000Z" title="发表于 2026-08-26 10:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="动物森友会日式岛屿完整规划指南"/></a><div class="content"><a class="title" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南">动物森友会日式岛屿完整规划指南</a><time datetime="2026-08-23T02:00:00.000Z" title="发表于 2026-08-23 10:00:00">2026-08-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitBook使用教程"/></a><div class="content"><a class="title" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程">GitBook使用教程</a><time datetime="2026-08-18T04:00:00.000Z" title="发表于 2026-08-18 12:00:00">2026-08-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Wiki搭建方案大全"/></a><div class="content"><a class="title" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全">Wiki搭建方案大全</a><time datetime="2026-08-18T03:00:00.000Z" title="发表于 2026-08-18 11:00:00">2026-08-18</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('/img/wallhaven-m927y9.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2023 - 2026 By Fan Li</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><br/><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/">渝ICP备2023000637号-1</a></div><div class="footer_custom_text">Hosted by <a target="_blank" rel="external nofollow" href="https://pages.coding.me"><b>Coding Pages</b></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"></div><script type="text/javascript" src="/js/fairyDustCursor.js"></script><script type="text/javascript" src="/js/calendar.js"></script><script type="text/javascript" src="/js/languages.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

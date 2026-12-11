@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>Arm 汇编指令集 | Pear107's Blog</title><meta name="author" content="Fan Li,1626104789@qq.com"><meta name="copyright" content="Fan Li"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="ARM汇编指令集 指令、伪指令 （汇编）指令： 是机器码的助记符，经过汇编器编译后，由CPU执行。 （汇编）伪指令：用来指导指令执行，是汇编器的产物，最终不会生成机器码。 有两种不同风格的ARM指令 1).ARM官方的ARM汇编风格：指令一般用大写，Windows中的IDE开发环境。 2).GNU风格的ARM汇编：指令一般用小写。 ARM汇编的特点 1. LDR&#x2F;STR架构 1).ARM">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arm 汇编指令集">
+<meta property="og:url" content="https://pear107.github.io/2023/10/27/Arm-%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E9%9B%86/index.html">
+<meta property="og:site_name" content="Pear107&#39;s Blog">
+<meta property="og:description" content="ARM汇编指令集 指令、伪指令 （汇编）指令： 是机器码的助记符，经过汇编器编译后，由CPU执行。 （汇编）伪指令：用来指导指令执行，是汇编器的产物，最终不会生成机器码。 有两种不同风格的ARM指令 1).ARM官方的ARM汇编风格：指令一般用大写，Windows中的IDE开发环境。 2).GNU风格的ARM汇编：指令一般用小写。 ARM汇编的特点 1. LDR&#x2F;STR架构 1).ARM">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg">
+<meta property="article:published_time" content="2023-10-27T15:00:44.000Z">
+<meta property="article:modified_time" content="2026-12-09T14:13:32.163Z">
+<meta property="article:author" content="Fan Li">
+<meta property="article:tag" content="指令集">
+<meta property="article:tag" content="汇编语言">
+<meta property="article:tag" content="硬件架构">
+<meta property="article:tag" content="计算机组成">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg"><link rel="shortcut icon" href="/img/logo.svg"><link rel="canonical" href="https://pear107.github.io/2023/10/27/Arm-%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E9%9B%86/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: Fan Li","link":"链接: ","source":"来源: Pear107's Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Arm 汇编指令集',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: false,
+  postUpdate: '2026-12-09 22:13:32'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = url => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      link.onload = () => resolve()
+      link.onerror = () => reject()
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/background.css"><meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="Pear107's Blog" type="application/atom+xml">
+<style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/wallhaven-m927y9.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="Pear107's Blog"><span class="site-name">Pear107's Blog</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Arm 汇编指令集</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2023-10-27T15:00:44.000Z" title="发表于 2023-10-27 23:00:44">2023-10-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-09T14:13:32.163Z" title="更新于 2026-12-09 22:13:32">2026-12-09</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/">计算机基础</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90/">计算机组成</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Arm 汇编指令集"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p><strong>ARM汇编指令集</strong></p>
+<p><strong>指令、伪指令</strong></p>
+<p>（汇编）指令： 是机器码的助记符，经过汇编器编译后，由CPU执行。</p>
+<p>（汇编）伪指令：用来指导指令执行，是汇编器的产物，最终不会生成机器码。</p>
+<p><strong>有两种不同风格的ARM指令</strong></p>
+<p>1).ARM官方的ARM汇编风格：指令一般用大写，Windows中的IDE开发环境。</p>
+<p>2).GNU风格的ARM汇编：指令一般用小写。</p>
+<p><strong>ARM汇编的特点</strong></p>
+<p><strong>1. LDR&#x2F;STR架构</strong></p>
+<p>1).ARM 采用RISC架构，CPU 本身不能直接读取内存，而需要先将内存中内容加载入CPU中通用寄存器中才能被CPU处理。<br>2).ldr（load register）指令将内存内容加载入通用寄存器。<br>3).str（store register）指令将寄存器内容存入内存空间中。<br>4).ldr&#x2F;str 组合用来实现 ARM CPU和内存数据交换。</p>
+<p><strong>2. 8种寻址方式</strong></p>
+<p>1).寄存器寻址mov r1, r2。<br>2).立即(立即数)寻址 mov r0, #0xFF00。<br>3).寄存器移位寻址 mov r0, r1, lsl #3。<br>4).寄存器间接寻址 ldr r1, [r2] 表示内存，内存地址存在r2这个寄存器中，把内存地址里的值给r1。</p>
+<p>5).基址变址寻址ldr r1, [r2, #4]内存地址在r2+4里面。</p>
+<p><em>6).多寄存器寻址 ldmia r1!, {r2-r7, r12}一次访问多个寄存器。</em><br><em>7).堆栈寻址 stmfd sp!, {r2-r7, lr}。</em><br><em>8).相对寻址 beq flag。</em></p>
+<p><strong>3. 指令后缀</strong></p>
+<p>同一指令经常附带不同后缀，变成不同的指令。经常使用的后缀有：<br>B（byte）功能不变，操作长度变为8位<br>H（half word）功能不变，长度变为16位<br>S（signed）功能不变，操作数变为有符号<br>如 ldr ldrb ldrh ldrsb ldrsh<br>S（S标志）功能不变，影响CPSR标志位<br>如 mov和movs movs r0, #0</p>
+<p><strong>4. 条件执行后缀</strong></p>
+<p>条件后缀是否成立取决于当前代码的前面的代码。</p>
+<p>条件后缀只影响当前代码的执行。</p>
+<p><strong>5. 多级指令流水线</strong></p>
+<p>为增加处理器指令流的速度，ARM使用多级流水线.，下图为3级流水线工作原理示意图。（S5PV210使用13级流水线，ARM11为8级）<br>允许多个操作同时处理，而非顺序执行。</p>
+<p>1).PC指向正被取指的指令，而非正在执行的指令</p>
+<p><strong>数据传输与跳转指令详解</strong></p>
+<p><strong>1. 数据处理指令</strong></p>
+<p>数据传输指令 mov mvn<br>算术指令 add sub rsb adc sbc rsc<br>逻辑指令 and orr eor bic<br>比较指令 cmp cmn tst teq<br>乘法指令 mvl mla umull umlal smull smlal<br>前导零计数 clz</p>
+<p><strong>2. cpsr访问指令</strong></p>
+<p>mrs &amp; msr<br>mrs用来读psr，msr用来写psr<br>CPSR寄存器比 <strong>较特殊</strong> ，需要专门的指令访问，这就是<strong>mrs和msr。</strong></p>
+<p><strong>3. 跳转(分支)指令</strong></p>
+<p>b &amp; bl &amp; bx<br>b 直接跳转（就没打开算返回）<br>bl branch and link，跳转前把返回地址放入lr中，以便返回，以便用于函数调用<br>bx跳转同时切换到ARM模式，一般<strong>用于异常处理</strong>的跳转。</p>
+<p><strong>4. 访存指令</strong></p>
+<p>ldr&#x2F;str &amp; ldm&#x2F;stm &amp; swp<br>单个字&#x2F;半字&#x2F;字节访问 ldr&#x2F;str<br>多字批量访问 ldm&#x2F;stm<br>swp r1, r2, [r0]<br>swp r1, r1, [r0]</p>
+<p><strong>5. 软中断指令</strong></p>
+<p>swi（software interrupt）<br>软中断指令用来实现OS中系统调用</p>
+<p>ARM汇编中的立即数</p>
+<p>合法立即数与非法立即数<br>ARM指令都是32位，除了指令标记和操作标记外，本身只能附带很少位数的立即数。因此立即数有合法和非法之分。<br>合法立即数：经过任意位数的移位后非零部分可以用8位表示的即为合法立即数。</p>
+<p><strong>协处理器与协处理器指令集</strong></p>
+<p><strong>6.协处理器cp15操作指令</strong></p>
+<p>mcr &amp; mrc<br>mrc用于读取CP15中的寄存器<br>mcr用于写入CP15中的寄存器</p>
+<p><strong>7.arm寻址方式</strong></p>
+<p>1). 寄存器： MOV R1,R2 ; R2-&gt;R1</p>
+<p>2). 立即数： SUBS R0,R1,#1; R0&#x3D;R1-1</p>
+<p>3). 寄存器移位：MOV R0,R2,LSL #3 ;R2左移三位-&gt;R0</p>
+<p>4). 间接寻址： LDR R1,[R2] ; 装载R2指向的内存数值至R1</p>
+<p>5). 基址寻址： LDR R2,[R3,#0x0F] ;R3+0x0F作为地址，将所</p>
+<p>指向的置装入R2.R3的值不改变</p>
+<p>6). 多寄存器寻址： LDMIA R1!,{R2-R7,R12} ; 将R1所指向的内</p>
+<p>存块依次装入{}中的寄存器。</p>
+<p>STMIA R0!,{R3-R6,R10} ;将{}列出的寄存器里的值依次填入R0所指向的内存块。</p>
+<p>7). 相对寻址： BL XXX ;跳转</p>
+<p>BEQ XXX ;条件跳转</p>
+<p><strong>协处理器解析：</strong></p>
+<p>SoC内部另一处理核心，协助主CPU实现某些功能，被主CPU调用执行一定任务。<br>ARM设计上支持多达16个协处理器，但是一般SoC只实现其中的CP15.（cp：coprocessor）<br>协处理器和MMU、cache、TLB等处理有关，功能上和操作系统的虚拟地址映射、cache管理等有关。</p>
+<p><strong>MRC &amp; MCR的使用方法</strong></p>
+<p>mcr{<code>&lt;cond&gt;</code>} p15, <opcode_1>, <code>&lt;Rd&gt;</code>, <code>&lt;Crn&gt;</code>, <code>&lt;Crm&gt;</code>, {<opcode_2>}<br>opcode_1：对于cp15永远为0<br>Rd：ARM的普通寄存器<br>Crn：cp15的寄存器，合法值是c0～c15<br>Crm：cp15的寄存器，一般均设为c0<br>opcode_2：一般省略或为。</p>
+<p><strong>ldm&#x2F;stm与栈的处理</strong></p>
+<p>为什么需要多寄存器访问指令</p>
+<p>ldr&#x2F;str每周期只能访问4字节内存，如果需要批量读取、写入内存时太慢，解决方案是stm&#x2F;ldm<br>ldm(load register mutiple)<br>stm（store register mutiple）</p>
+<p>举例（uboot start.S 537行）</p>
+<p>stmia sp, {r0 - r12}<br>将r0存入sp指向的内存处（假设为0x30001000）；然后地址+4（即指向0x30001004），将r1存入该地址；然后地址再+4（指向0x30001008），将r2存入该地址······直到r12内容放入（0x3001030），指令完成。<br>一个访存周期同时完成13个寄存器的读写</p>
+<p><strong>后缀的种类：</strong></p>
+<p>ia（increase after）先传输，再地址+4<br>ib（increase before）先地址+4，再传输<br>da（decrease after）先传输，再地址-4<br>db（decrease before）先地址-4，再传输<br>fd（full decrease）满递减堆栈<br>ed（empty decrease）空递减堆栈<br>fa（·······） 满递增堆栈<br>ea（·······）空递增堆栈</p>
+<p><strong>四种栈解析：</strong></p>
+<p>空栈：栈指针指向空位，每次存入时可以直接存入然后栈指针移动一格；而取出时需要先移动一格才能取出。<br>满栈：栈指针指向栈中最后一格数据，每次存入时需要先移动栈指针一格再存入；取出时可以直接取出，然后再移动栈指针。<br>增栈：栈指针移动时向地址增加的方向移动的栈。<br>减栈：栈指针移动时向地址减小的方向移动的栈。</p>
+<p><strong>!的作用:</strong></p>
+<p>ldmia r0, {r2 - r3}<br>ldmia r0！, {r2 - r3}</p>
+<p>感叹号的作用就是r0的值在ldm过程中发生的增加或者减少最后写回到r0去，也就是说ldm时会改变r0的值。</p>
+<p><strong>^的作用:</strong></p>
+<p>ldmfd sp!, {r0 - r6, pc}<br>ldmfd sp!, {r0 - r6, pc}^</p>
+<p>^的作用：在目标寄存器中有pc时，会同时将spsr写入到cpsr，一般用于从异常模式返回。</p>
+<p>总结：批量读取或写入内存时要用ldm&#x2F;stm指令。<br>各种后缀以理解为主，不需记忆，最常见的是stmia和stmfd。<br>谨记：操作栈时使用相同的后缀就不会出错，不管是满栈还是空栈、增栈还是减栈。</p>
+<p><strong>常用gun伪指令：</strong></p>
+<p>global _start @ 给_start外部链接属性<br>.section .text @ 指定当前段为代码段<br>.ascii .byte .short .long .word<br>.quad .float .string @ 定义数据<br>.align 4 @ 以4字节对齐<br>.balignl 16 0xabcdefgh @ 16字节对齐填充<br>.equ @ 类似于C中宏定义</p>
+<p>偶尔会用到的gun伪指令</p>
+<p>.end @标识文件结束<br>.include @ 头文件包含<br>.arm &#x2F; .code32 @声明以下为arm指令<br>.thumb &#x2F; .code16 @声明以下为thubm指令</p>
+<p><strong>重要的几个伪指令</strong></p>
+<p>ldr 大范围的地址加载指令<br>adr 小范围的地址加载指令<br>adrl 中等范围的地址加载指令<br>nop 空操作<br>ARM中有一个ldr指令，还有一个ldr伪指令<br>一般都使用ldr伪指令而不用ldr指令</p>
+<p><strong>adr与ldr</strong></p>
+<p>adr编译时会被1条sub或add指令替代，而ldr编译时会被一条mov指令替代或者文字池方式处理；<br>adr总是以PC为基准来表示地址，因此指令本身和运行地址有关，可以用来检测程序当前的运行地址在哪里<br>ldr加载的地址和链接时给定的地址有关，由链接脚本决定。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="http://yearr107.top">Fan Li</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://pear107.github.io/2023/10/27/Arm-%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E9%9B%86/">https://pear107.github.io/2023/10/27/Arm-%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E9%9B%86/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://pear107.github.io" target="_blank">Pear107's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90/">计算机组成</a><a class="post-meta__tags" href="/tags/%E7%A1%AC%E4%BB%B6%E6%9E%B6%E6%9E%84/">硬件架构</a><a class="post-meta__tags" href="/tags/%E6%8C%87%E4%BB%A4%E9%9B%86/">指令集</a><a class="post-meta__tags" href="/tags/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/">汇编语言</a></div><div class="post_share"><div class="social-share" data-image="/img/wallhaven-m927y9.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2023/10/27/GPIO-%E5%85%AB%E7%A7%8D%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA/" title="GPIO 八种输入输出"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">GPIO 八种输入输出</div></div></a></div><div class="next-post pull-right"><a href="/2023/07/19/%E9%A6%99%E5%86%9C%E5%85%AC%E5%BC%8F/" title="香农公式"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">香农公式</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2024/11/10/ISA/" title="ISA"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-10</div><div class="title">ISA</div></div></a></div><div><a href="/2026/04/05/%E6%8C%87%E4%BB%A4%E9%9B%86%E6%9E%B6%E6%9E%84%E8%AF%A6%E8%A7%A3/" title="指令集架构详解"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-05</div><div class="title">指令集架构详解</div></div></a></div><div><a href="/2024/11/10/MIPS/" title="MIPS"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-10</div><div class="title">MIPS</div></div></a></div><div><a href="/2024/11/10/CPU-%E7%9C%BC%E9%87%8C%E7%9A%84-C/" title="CPU 眼里的 C"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-10</div><div class="title">CPU 眼里的 C</div></div></a></div><div><a href="/2023/03/30/x86-%E6%B1%87%E7%BC%96/" title="x86 汇编"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-30</div><div class="title">x86 汇编</div></div></a></div><div><a href="/2026/08/12/%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80/" title="汇编语言"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-12</div><div class="title">汇编语言</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/logo.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Fan Li</div><div class="author-info__description">Pear107 的博客</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pear107"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/Pear107" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:1626104789@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS链接"><i class="fa fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="宝可梦软锁完全指南"/></a><div class="content"><a class="title" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南">宝可梦软锁完全指南</a><time datetime="2026-08-26T03:00:00.000Z" title="发表于 2026-08-26 11:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MediaWiki完全教程"/></a><div class="content"><a class="title" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程">MediaWiki完全教程</a><time datetime="2026-08-26T02:00:00.000Z" title="发表于 2026-08-26 10:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="动物森友会日式岛屿完整规划指南"/></a><div class="content"><a class="title" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南">动物森友会日式岛屿完整规划指南</a><time datetime="2026-08-23T02:00:00.000Z" title="发表于 2026-08-23 10:00:00">2026-08-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitBook使用教程"/></a><div class="content"><a class="title" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程">GitBook使用教程</a><time datetime="2026-08-18T04:00:00.000Z" title="发表于 2026-08-18 12:00:00">2026-08-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Wiki搭建方案大全"/></a><div class="content"><a class="title" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全">Wiki搭建方案大全</a><time datetime="2026-08-18T03:00:00.000Z" title="发表于 2026-08-18 11:00:00">2026-08-18</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('/img/wallhaven-m927y9.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2023 - 2026 By Fan Li</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><br/><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/">渝ICP备2023000637号-1</a></div><div class="footer_custom_text">Hosted by <a target="_blank" rel="external nofollow" href="https://pages.coding.me"><b>Coding Pages</b></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"></div><script type="text/javascript" src="/js/fairyDustCursor.js"></script><script type="text/javascript" src="/js/calendar.js"></script><script type="text/javascript" src="/js/languages.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

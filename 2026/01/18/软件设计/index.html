@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>软件设计 | Pear107's Blog</title><meta name="author" content="Fan Li,1626104789@qq.com"><meta name="copyright" content="Fan Li"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="设计模式在软件工程中，设计模式（Design Pattern） 是在特定场景下反复实践、被验证有效的 通用设计方案 。它不是可直接粘贴的代码片段，而是 解决特定问题的设计思想与代码结构模板 ，是面试、日常开发、系统设计的核心知识点。 GoF（Gamma 等 4 位作者）提出的  23 种经典设计模式 ，按照解决问题的核心关注点，可清晰分为三大类，核心定位如下：    分类 核心关注点 设计目标">
+<meta property="og:type" content="article">
+<meta property="og:title" content="软件设计">
+<meta property="og:url" content="https://pear107.github.io/2026/01/18/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1/index.html">
+<meta property="og:site_name" content="Pear107&#39;s Blog">
+<meta property="og:description" content="设计模式在软件工程中，设计模式（Design Pattern） 是在特定场景下反复实践、被验证有效的 通用设计方案 。它不是可直接粘贴的代码片段，而是 解决特定问题的设计思想与代码结构模板 ，是面试、日常开发、系统设计的核心知识点。 GoF（Gamma 等 4 位作者）提出的  23 种经典设计模式 ，按照解决问题的核心关注点，可清晰分为三大类，核心定位如下：    分类 核心关注点 设计目标">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg">
+<meta property="article:published_time" content="2026-01-18T04:01:25.000Z">
+<meta property="article:modified_time" content="2026-12-09T14:13:31.967Z">
+<meta property="article:author" content="Fan Li">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="架构设计">
+<meta property="article:tag" content="软件设计">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg"><link rel="shortcut icon" href="/img/logo.svg"><link rel="canonical" href="https://pear107.github.io/2026/01/18/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: Fan Li","link":"链接: ","source":"来源: Pear107's Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '软件设计',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-09 22:13:31'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = url => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      link.onload = () => resolve()
+      link.onerror = () => reject()
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/background.css"><meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="Pear107's Blog" type="application/atom+xml">
+<style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/wallhaven-m927y9.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="Pear107's Blog"><span class="site-name">Pear107's Blog</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">软件设计</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-01-18T04:01:25.000Z" title="发表于 2026-01-18 12:01:25">2026-01-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-09T14:13:31.967Z" title="更新于 2026-12-09 22:13:31">2026-12-09</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%85%B6%E4%BB%96/">其他</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%85%B6%E4%BB%96/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="软件设计"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="设计模式"><a href="#设计模式" class="headerlink" title="设计模式"></a>设计模式</h2><p>在软件工程中，<strong>设计模式（Design Pattern）</strong> 是在特定场景下反复实践、被验证有效的 <strong>通用设计方案</strong> 。它不是可直接粘贴的代码片段，而是 <strong>解决特定问题的设计思想与代码结构模板</strong> ，是面试、日常开发、系统设计的核心知识点。</p>
+<p>GoF（Gamma 等 4 位作者）提出的  <strong>23 种经典设计模式</strong> ，按照解决问题的核心关注点，可清晰分为三大类，核心定位如下：</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>核心关注点</th>
+<th>设计目标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>创建型</td>
+<td>对象如何创建</td>
+<td>解耦“对象创建”与“对象使用”</td>
+</tr>
+<tr>
+<td>行为型</td>
+<td>对象如何协作、职责如何分配</td>
+<td>规范交互逻辑，降低协作复杂度</td>
+</tr>
+<tr>
+<td>结构型</td>
+<td>类&#x2F;对象如何组合</td>
+<td>优化结构，降低耦合，提升扩展</td>
+</tr>
+</tbody></table>
+<h3 id="创建模式"><a href="#创建模式" class="headerlink" title="创建模式"></a>创建模式</h3><p><strong>核心目标：解耦“对象的创建”和“对象的使用”</strong><br>避免直接 <code>new</code> 对象导致的耦合过高、创建逻辑混乱问题，让对象创建更灵活、可扩展。</p>
+<h4 id="单例模式"><a href="#单例模式" class="headerlink" title="单例模式"></a>单例模式</h4><p> <strong>设计意图</strong> ：确保一个类在整个系统中仅有 <strong>唯一实例</strong> ，并提供全局统一的访问入口。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>全局配置管理器（如 AppSettings 单例）</li>
+<li>日志组件（避免多实例写日志冲突）</li>
+<li>缓存对象（保证缓存数据一致性）</li>
+</ul>
+<h4 id="简单工厂模式"><a href="#简单工厂模式" class="headerlink" title="简单工厂模式"></a>简单工厂模式</h4><p> <strong>设计意图</strong> ：由一个工厂类封装所有对象的创建逻辑，调用方只需传入参数，无需关心对象的具体创建过程。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>业务层创建不同类型的业务对象（如不同支付方式：微信&#x2F;支付宝）</li>
+<li>基础组件创建不同格式的解析器（JSON&#x2F;XML）</li>
+</ul>
+<h4 id="工厂方法模式"><a href="#工厂方法模式" class="headerlink" title="工厂方法模式"></a>工厂方法模式</h4><p> <strong>设计意图</strong> ：将对象创建延迟到子类实现，每个子类对应一种产品创建，符合 <strong>开闭原则</strong> （新增产品无需修改原有代码）。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>电商系统：不同商家对应不同的订单工厂（京东订单&#x2F;淘宝订单）</li>
+<li>框架扩展：自定义插件的创建（如 EF Core 不同数据库的上下文工厂）</li>
+</ul>
+<h4 id="建造者模式"><a href="#建造者模式" class="headerlink" title="建造者模式"></a>建造者模式</h4><p> <strong>设计意图</strong> ：将复杂对象的构建过程拆分为多个步骤，分步构建，避免“构造函数参数爆炸”问题，同时支持不同组合的对象创建。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>创建复杂实体（如订单对象：包含商品、收货地址、支付信息等）</li>
+<li>生成结构化文档（如 PDF：分步设置标题、正文、页码）</li>
+</ul>
+<h4 id="原型模式"><a href="#原型模式" class="headerlink" title="原型模式"></a>原型模式</h4><p> <strong>设计意图</strong> ：通过已有对象复制出新对象，避免重复初始化，并支持运行时根据示例创建类型相同的新对象。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>需要大量类似对象且初始化成本高的场景（如图形编辑器中的图形实例复制）</li>
+<li>需要在运行时动态选择对象类型并快速创建时</li>
+</ul>
+<h3 id="结构模式"><a href="#结构模式" class="headerlink" title="结构模式"></a>结构模式</h3><p>结构型模式关注的是类与对象之间的组合方式，目的是优化系统结构、降低耦合并提升扩展性。</p>
+<h4 id="适配器模式"><a href="#适配器模式" class="headerlink" title="适配器模式"></a>适配器模式</h4><p> <strong>设计意图</strong> ：将一个类的接口转换成客户端期望的接口，使原本由于接口不兼容而无法一起工作的类可以协同工作。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>旧系统接口与新系统接口不一致时，使用适配器桥接两者</li>
+<li>将第三方库的接口包装成统一的内部调用接口</li>
+</ul>
+<h4 id="装饰器模式"><a href="#装饰器模式" class="headerlink" title="装饰器模式"></a>装饰器模式</h4><p> <strong>设计意图</strong> ：动态地给对象添加职责，而无需修改原始类。装饰器通过包装对象实现功能增强。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>运行时按需扩展对象功能（如日志、缓存、权限检查）</li>
+<li>避免使用大量子类来组合不同功能</li>
+</ul>
+<h4 id="代理模式"><a href="#代理模式" class="headerlink" title="代理模式"></a>代理模式</h4><p> <strong>设计意图</strong> ：为另一个对象提供一个替身或代理，以便控制对原对象的访问。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>延迟加载、权限控制、安全检查、远程调用</li>
+<li>对复杂对象的访问进行统一管理</li>
+</ul>
+<h3 id="行为模式"><a href="#行为模式" class="headerlink" title="行为模式"></a>行为模式</h3><p>行为型模式关注对象之间的责任分配和通讯方式，帮助清晰表达运行时算法和交互流程。</p>
+<h4 id="观察者模式"><a href="#观察者模式" class="headerlink" title="观察者模式"></a>观察者模式</h4><p> <strong>设计意图</strong> ：定义对象间一对多依赖关系，当一个对象状态改变时，所有依赖于它的对象都会收到通知并自动更新。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>事件系统、UI 数据绑定、消息推送</li>
+<li>解耦状态变化源与状态消费者</li>
+</ul>
+<h4 id="策略模式"><a href="#策略模式" class="headerlink" title="策略模式"></a>策略模式</h4><p> <strong>设计意图</strong> ：将一组可互换的算法封装起来，使它们可以互相替换，客户端无需关心具体算法实现。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>不同业务规则、排序算法、费用计算策略等可切换场景</li>
+<li>避免大量条件分支语句</li>
+</ul>
+<h4 id="责任链模式"><a href="#责任链模式" class="headerlink" title="责任链模式"></a>责任链模式</h4><p> <strong>设计意图</strong> ：让多个处理对象有机会处理请求，形成一条链，直到有对象处理它为止。<br> <strong>典型场景</strong> ：</p>
+<ul>
+<li>请求处理流程中的多级审核、日志处理、异常处理</li>
+<li>提高处理流程的可扩展性和可维护性</li>
+</ul>
+<h2 id="代码坏味道"><a href="#代码坏味道" class="headerlink" title="代码坏味道"></a>代码坏味道</h2><p>代码坏味道是那些表明代码设计或实现存在问题的常见迹象，虽然代码能运行，但通常难以维护、扩展或重构。几个常见坏味道：</p>
+<ul>
+<li><strong>重复代码</strong>：相同逻辑出现在多个地方，修改时易漏改，降低可维护性。</li>
+<li><strong>过长函数</strong>：函数职责不清、逻辑复杂，增加理解成本和测试难度。</li>
+<li><strong>大对象</strong>：类承担过多职责，违反单一职责原则，导致类耦合度高。</li>
+<li><strong>过多参数</strong>：参数列表过长通常说明函数责任过多或设计不合理。</li>
+<li><strong>神秘命名</strong>：变量、函数、类名不清晰，会让代码阅读和协作变得困难。</li>
+<li><strong>深层嵌套</strong>：多层条件或循环嵌套会导致代码逻辑难以追踪，建议提取函数或使用早返回。</li>
+</ul>
+<p>识别并消除坏味道的目标是让代码更清晰、更易维护、更容易演化。</p>
+<h2 id="SOLID-原则"><a href="#SOLID-原则" class="headerlink" title="SOLID 原则"></a>SOLID 原则</h2><p>SOLID 是面向对象设计的五条核心原则，可以帮助构建可维护、可扩展、易测试的系统。</p>
+<ul>
+<li><strong>S - 单一职责原则（Single Responsibility Principle）</strong>：每个类或模块只有一个变化的理由，职责集中，便于修改和复用。</li>
+<li><strong>O - 开闭原则（Open&#x2F;Closed Principle）</strong>：对扩展开放，对修改封闭。通过抽象和继承&#x2F;组合，让新增功能无需修改已有代码。</li>
+<li><strong>L - 里氏替换原则（Liskov Substitution Principle）</strong>：子类应当可以替换父类出现的任何场景，且行为保持一致，避免破坏客户端期望。</li>
+<li><strong>I - 接口隔离原则（Interface Segregation Principle）</strong>：使用多个专用接口，而不是一个臃肿接口，让实现类只依赖实际需要的方法。</li>
+<li><strong>D - 依赖倒置原则（Dependency Inversion Principle）</strong>：高层模块不依赖低层模块，两者都依赖抽象；抽象不依赖细节，细节依赖抽象。</li>
+</ul>
+<p>遵循 SOLID 原则能有效减少耦合、提高模块独立性，并使系统在需求变化时更易演化。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="http://yearr107.top">Fan Li</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://pear107.github.io/2026/01/18/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1/">https://pear107.github.io/2026/01/18/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://pear107.github.io" target="_blank">Pear107's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">架构设计</a><a class="post-meta__tags" href="/tags/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1/">软件设计</a><a class="post-meta__tags" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></div><div class="post_share"><div class="social-share" data-image="/img/wallhaven-m927y9.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/01/28/Arkts-%E5%86%B7%E5%90%AF%E5%8A%A8%E5%92%8C%E7%83%AD%E5%90%AF%E5%8A%A8/" title="Arkts-冷启动和热启动"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">Arkts-冷启动和热启动</div></div></a></div><div class="next-post pull-right"><a href="/2025/12/07/hello-world/" title="hello-world"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">hello-world</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2023/04/08/%E4%BB%80%E4%B9%88%E6%98%AF%E6%A1%86%E6%9E%B6/" title="什么是框架"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-04-08</div><div class="title">什么是框架</div></div></a></div><div><a href="/2026/08/12/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" title="架构设计"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-12</div><div class="title">架构设计</div></div></a></div><div><a href="/2023/03/31/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C%EF%BC%81/" title="你好，世界！"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-31</div><div class="title">你好，世界！</div></div></a></div><div><a href="/2025/12/07/hello-world/" title="hello-world"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-07</div><div class="title">hello-world</div></div></a></div><div><a href="/2023/07/17/%E5%AE%89%E8%A3%85%E4%B8%AD%E6%96%87%E8%BE%93%E5%85%A5%E6%B3%95/" title="安装中文输入法"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-07-17</div><div class="title">安装中文输入法</div></div></a></div><div><a href="/2023/03/30/QT-%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF/" title="QT 事件循环"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-30</div><div class="title">QT 事件循环</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/logo.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Fan Li</div><div class="author-info__description">Pear107 的博客</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pear107"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/Pear107" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:1626104789@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS链接"><i class="fa fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.</span> <span class="toc-text">设计模式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.1.</span> <span class="toc-text">创建模式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.1.1.</span> <span class="toc-text">单例模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AE%80%E5%8D%95%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.1.2.</span> <span class="toc-text">简单工厂模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B7%A5%E5%8E%82%E6%96%B9%E6%B3%95%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.1.3.</span> <span class="toc-text">工厂方法模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%BB%BA%E9%80%A0%E8%80%85%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.1.4.</span> <span class="toc-text">建造者模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8E%9F%E5%9E%8B%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.1.5.</span> <span class="toc-text">原型模式</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%93%E6%9E%84%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.2.</span> <span class="toc-text">结构模式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.2.1.</span> <span class="toc-text">适配器模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A3%85%E9%A5%B0%E5%99%A8%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.2.2.</span> <span class="toc-text">装饰器模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.2.3.</span> <span class="toc-text">代理模式</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%8C%E4%B8%BA%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.3.</span> <span class="toc-text">行为模式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A7%82%E5%AF%9F%E8%80%85%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.3.1.</span> <span class="toc-text">观察者模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.3.2.</span> <span class="toc-text">策略模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%B4%A3%E4%BB%BB%E9%93%BE%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.3.3.</span> <span class="toc-text">责任链模式</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E5%9D%8F%E5%91%B3%E9%81%93"><span class="toc-number">2.</span> <span class="toc-text">代码坏味道</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SOLID-%E5%8E%9F%E5%88%99"><span class="toc-number">3.</span> <span class="toc-text">SOLID 原则</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="宝可梦软锁完全指南"/></a><div class="content"><a class="title" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南">宝可梦软锁完全指南</a><time datetime="2026-08-26T03:00:00.000Z" title="发表于 2026-08-26 11:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MediaWiki完全教程"/></a><div class="content"><a class="title" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程">MediaWiki完全教程</a><time datetime="2026-08-26T02:00:00.000Z" title="发表于 2026-08-26 10:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="动物森友会日式岛屿完整规划指南"/></a><div class="content"><a class="title" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南">动物森友会日式岛屿完整规划指南</a><time datetime="2026-08-23T02:00:00.000Z" title="发表于 2026-08-23 10:00:00">2026-08-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitBook使用教程"/></a><div class="content"><a class="title" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程">GitBook使用教程</a><time datetime="2026-08-18T04:00:00.000Z" title="发表于 2026-08-18 12:00:00">2026-08-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Wiki搭建方案大全"/></a><div class="content"><a class="title" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全">Wiki搭建方案大全</a><time datetime="2026-08-18T03:00:00.000Z" title="发表于 2026-08-18 11:00:00">2026-08-18</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('/img/wallhaven-m927y9.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2023 - 2026 By Fan Li</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><br/><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/">渝ICP备2023000637号-1</a></div><div class="footer_custom_text">Hosted by <a target="_blank" rel="external nofollow" href="https://pages.coding.me"><b>Coding Pages</b></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"></div><script type="text/javascript" src="/js/fairyDustCursor.js"></script><script type="text/javascript" src="/js/calendar.js"></script><script type="text/javascript" src="/js/languages.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>什么是 OOP | Pear107's Blog</title><meta name="author" content="Fan Li,1626104789@qq.com"><meta name="copyright" content="Fan Li"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="什么是面向对象编程面向对象编程（Object-Oriented Programming，简称 OOP）是一种编程范式，它把程序抽象为具有状态和行为的对象，通过对象之间的交互完成系统功能。与过程式编程侧重函数和流程不同，OOP 更关注数据与行为的封装与协作。 OOP 的核心思想是“将数据与操作数据的方法一起封装成对象”，并通过类来描述对象的模板。类定义了对象的属性和方法，实例化后形成具体对象。 OO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="什么是 OOP">
+<meta property="og:url" content="https://pear107.github.io/2023/03/25/%E4%BB%80%E4%B9%88%E6%98%AF-OOP/index.html">
+<meta property="og:site_name" content="Pear107&#39;s Blog">
+<meta property="og:description" content="什么是面向对象编程面向对象编程（Object-Oriented Programming，简称 OOP）是一种编程范式，它把程序抽象为具有状态和行为的对象，通过对象之间的交互完成系统功能。与过程式编程侧重函数和流程不同，OOP 更关注数据与行为的封装与协作。 OOP 的核心思想是“将数据与操作数据的方法一起封装成对象”，并通过类来描述对象的模板。类定义了对象的属性和方法，实例化后形成具体对象。 OO">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg">
+<meta property="article:published_time" content="2023-03-25T09:28:06.000Z">
+<meta property="article:modified_time" content="2026-12-09T14:13:32.143Z">
+<meta property="article:author" content="Fan Li">
+<meta property="article:tag" content="C++">
+<meta property="article:tag" content="C语言">
+<meta property="article:tag" content="多态">
+<meta property="article:tag" content="字符串">
+<meta property="article:tag" content="面向对象">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pear107.github.io/img/wallhaven-m927y9.jpg"><link rel="shortcut icon" href="/img/logo.svg"><link rel="canonical" href="https://pear107.github.io/2023/03/25/%E4%BB%80%E4%B9%88%E6%98%AF-OOP/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fortawesome/fontawesome-free@6.2.1/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: Fan Li","link":"链接: ","source":"来源: Pear107's Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdmirror.com/npm/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '什么是 OOP',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-09 22:13:32'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = url => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      link.onload = () => resolve()
+      link.onerror = () => reject()
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/background.css"><meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="Pear107's Blog" type="application/atom+xml">
+<style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/wallhaven-m927y9.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="Pear107's Blog"><span class="site-name">Pear107's Blog</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/404/"><i class="fa-fw fa fa-heartbeat"></i><span> 公益</span></a></div><div class="menus_item"><a class="site-page" href="/sitemap.xml"><i class="fa-fw fa fa-sitemap"></i><span> 导航</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">什么是 OOP</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2023-03-25T09:28:06.000Z" title="发表于 2023-03-25 17:28:06">2023-03-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-09T14:13:32.143Z" title="更新于 2026-12-09 22:13:32">2026-12-09</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/">编程语言</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/C-C/">C/C++</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="什么是 OOP"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="什么是面向对象编程"><a href="#什么是面向对象编程" class="headerlink" title="什么是面向对象编程"></a>什么是面向对象编程</h2><p>面向对象编程（Object-Oriented Programming，简称 OOP）是一种编程范式，它把程序抽象为具有状态和行为的对象，通过对象之间的交互完成系统功能。与过程式编程侧重函数和流程不同，OOP 更关注数据与行为的封装与协作。</p>
+<p>OOP 的核心思想是“将数据与操作数据的方法一起封装成对象”，并通过类来描述对象的模板。类定义了对象的属性和方法，实例化后形成具体对象。</p>
+<h2 id="OOP-的四大特性"><a href="#OOP-的四大特性" class="headerlink" title="OOP 的四大特性"></a>OOP 的四大特性</h2><h3 id="封装"><a href="#封装" class="headerlink" title="封装"></a>封装</h3><p>封装是将数据（属性）和操作数据的方法（函数）组合在一个对象内部，并控制对内部状态的访问。通过访问控制（如 <code>private</code>、<code>protected</code>、<code>public</code>），可以隐藏实现细节，只暴露必要接口。</p>
+<p>优点：</p>
+<ul>
+<li>降低模块之间的耦合</li>
+<li>保护对象状态，避免外部非法修改</li>
+<li>便于维护和重构</li>
+</ul>
+<h3 id="继承"><a href="#继承" class="headerlink" title="继承"></a>继承</h3><p>继承允许一个类派生自另一个类，获得其属性和方法。子类可以复用父类实现，并扩展或重写功能。</p>
+<p>优点：</p>
+<ul>
+<li>提高代码复用性</li>
+<li>形成层次化结构，增强抽象能力</li>
+<li>支持“is-a”关系建模</li>
+</ul>
+<h3 id="多态"><a href="#多态" class="headerlink" title="多态"></a>多态</h3><p>多态指同一个接口在不同对象上有不同实现。典型的多态形式有：</p>
+<ul>
+<li>编译时多态：函数重载、运算符重载、模板</li>
+<li>运行时多态：虚函数、接口、抽象类</li>
+</ul>
+<p>多态使得代码更灵活，调用方无需关心具体实现，只需要依赖抽象接口。</p>
+<h3 id="抽象"><a href="#抽象" class="headerlink" title="抽象"></a>抽象</h3><p>抽象是提取对象的本质特征，忽略不必要的细节。抽象可以通过类、接口、抽象基类等方式实现，它帮助将复杂问题分解为更简单的模块。</p>
+<h2 id="OOP-的优势"><a href="#OOP-的优势" class="headerlink" title="OOP 的优势"></a>OOP 的优势</h2><ul>
+<li>更自然地建模现实世界对象和关系</li>
+<li>更易扩展和维护，适合大型软件系统</li>
+<li>代码可重用性更高，减少重复实现</li>
+<li>通过接口与抽象降低耦合，提高模块独立性</li>
+<li>支持渐进式开发与迭代改进</li>
+</ul>
+<h2 id="OOP-的应用场景"><a href="#OOP-的应用场景" class="headerlink" title="OOP 的应用场景"></a>OOP 的应用场景</h2><p>OOP 广泛应用于各类软件开发领域，常见场景包括：</p>
+<ul>
+<li>桌面应用程序与图形界面</li>
+<li>游戏开发与引擎架构</li>
+<li>企业级业务系统与金融系统</li>
+<li>嵌入式系统与硬件抽象层</li>
+<li>Web 服务与后端系统</li>
+<li>人工智能与仿真系统</li>
+</ul>
+<h2 id="OOP-在不同语言中的体现"><a href="#OOP-在不同语言中的体现" class="headerlink" title="OOP 在不同语言中的体现"></a>OOP 在不同语言中的体现</h2><p>绝大多数现代语言都支持 OOP，但实现方式有所不同：</p>
+<ul>
+<li>Java：纯面向对象，几乎所有东西都是类和对象。</li>
+<li>C++：多范式语言，支持 OOP、过程式和泛型编程。</li>
+<li>C#：与 Java 类似，强调面向对象和组件化。</li>
+<li>Python：动态语言，支持类、继承和鸭子类型。</li>
+</ul>
+<h2 id="OOP-设计原则"><a href="#OOP-设计原则" class="headerlink" title="OOP 设计原则"></a>OOP 设计原则</h2><p>在使用 OOP 开发时，常用的设计原则包括：</p>
+<ul>
+<li>单一职责原则（SRP）：一个类应只有一个职责。</li>
+<li>开闭原则（OCP）：对扩展开放，对修改封闭。</li>
+<li>里氏替换原则（LSP）：子类应可替换父类。</li>
+<li>依赖倒置原则（DIP）：依赖于抽象而不是具体实现。</li>
+<li>接口隔离原则（ISP）：使用多个专用接口，而不是一个通用接口。</li>
+</ul>
+<p>这些原则有助于构建更稳健、可维护的面向对象系统。</p>
+<h2 id="简单示例"><a href="#简单示例" class="headerlink" title="简单示例"></a>简单示例</h2><p>下面是一个 C++ 面向对象示例：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Animal</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="keyword">virtual</span> ~<span class="built_in">Animal</span>() = <span class="keyword">default</span>;</span><br><span class="line">    <span class="function"><span class="keyword">virtual</span> <span class="type">void</span> <span class="title">speak</span><span class="params">()</span> <span class="type">const</span> </span>= <span class="number">0</span>;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Dog</span> : <span class="keyword">public</span> Animal &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">speak</span><span class="params">()</span> <span class="type">const</span> <span class="keyword">override</span> </span>&#123;</span><br><span class="line">        std::cout &lt;&lt; <span class="string">&quot;Woof&quot;</span> &lt;&lt; std::endl;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Cat</span> : <span class="keyword">public</span> Animal &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">speak</span><span class="params">()</span> <span class="type">const</span> <span class="keyword">override</span> </span>&#123;</span><br><span class="line">        std::cout &lt;&lt; <span class="string">&quot;Meow&quot;</span> &lt;&lt; std::endl;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">makeSound</span><span class="params">(<span class="type">const</span> Animal&amp; animal)</span> </span>&#123;</span><br><span class="line">    animal.<span class="built_in">speak</span>();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    Dog dog;</span><br><span class="line">    Cat cat;</span><br><span class="line">    <span class="built_in">makeSound</span>(dog);</span><br><span class="line">    <span class="built_in">makeSound</span>(cat);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="OOP-的常见误区"><a href="#OOP-的常见误区" class="headerlink" title="OOP 的常见误区"></a>OOP 的常见误区</h2><ul>
+<li>不是所有问题都适合用对象来建模，过度设计可能导致复杂度上升。</li>
+<li>继承并不总是最佳选择，组合优于继承原则通常更灵活。</li>
+<li>多态不是万能，滥用虚函数会影响性能和设计清晰度。</li>
+<li>封装不是简单地把所有成员设为私有，而是合理划分接口与实现。</li>
+</ul>
+<h2 id="UML-与面向对象建模"><a href="#UML-与面向对象建模" class="headerlink" title="UML 与面向对象建模"></a>UML 与面向对象建模</h2><p>UML（统一建模语言）常用于面向对象系统的分析与设计。常用图包括：</p>
+<ul>
+<li>类图：描述类、属性、方法和类之间的关系。</li>
+<li>时序图：展示对象之间交互的时间顺序。</li>
+<li>用例图：明确系统功能与参与者角色。</li>
+<li>状态图：描述对象状态变化和触发条件。</li>
+</ul>
+<p>使用 UML 可以将需求转化为可视化设计，为团队沟通和实现提供统一参照。</p>
+<h2 id="组合优于继承"><a href="#组合优于继承" class="headerlink" title="组合优于继承"></a>组合优于继承</h2><p>继承会带来类层次耦合和实现依赖。许多情况下，优先使用组合可以获得更高的灵活性。</p>
+<ul>
+<li>继承适合“is-a”关系，例如 <code>Dog</code> 是 <code>Animal</code>。</li>
+<li>组合适合“has-a”关系，例如 <code>Car</code> 有一个 <code>Engine</code>。</li>
+<li>通过组合可在运行时更改行为，降低代码依赖。</li>
+</ul>
+<h2 id="面向对象与其他范式比较"><a href="#面向对象与其他范式比较" class="headerlink" title="面向对象与其他范式比较"></a>面向对象与其他范式比较</h2><h3 id="与过程式编程比较"><a href="#与过程式编程比较" class="headerlink" title="与过程式编程比较"></a>与过程式编程比较</h3><p>过程式编程关注算法和流程，适合简单任务和底层实现。OOP 更关注数据与行为的封装，适合复杂系统和可扩展设计。</p>
+<h3 id="与函数式编程比较"><a href="#与函数式编程比较" class="headerlink" title="与函数式编程比较"></a>与函数式编程比较</h3><p>函数式编程强调不可变数据、纯函数和表达式求值。OOP 关注对象状态和方法调用。两者可以结合使用，例如在 OOP 系统中使用函数式风格处理集合数据。</p>
+<h2 id="OOP-反模式"><a href="#OOP-反模式" class="headerlink" title="OOP 反模式"></a>OOP 反模式</h2><p>面向对象设计中常见的反模式包括：</p>
+<ul>
+<li>God Object（上帝对象）：一个类承担过多职责，导致系统难以维护。</li>
+<li>硬编码继承层次：继承链过深，导致修改困难和行为难以预测。</li>
+<li>过度封装：将所有成员都设为私有，但未提供合理接口，反而增加访问成本。</li>
+<li>模型腐化：对象模型过于贴近数据库表结构，忽略领域行为。</li>
+</ul>
+<p>避免反模式的关键是关注职责单一、接口清晰和模块边界。</p>
+<h2 id="OOP-在-C-中的实现要点"><a href="#OOP-在-C-中的实现要点" class="headerlink" title="OOP 在 C++ 中的实现要点"></a>OOP 在 C++ 中的实现要点</h2><p>C++ 作为多范式语言，为面向对象设计提供了丰富构建块：</p>
+<ul>
+<li>类和结构体：定义对象的属性和方法。</li>
+<li>继承与虚函数：实现运行时多态。</li>
+<li>抽象基类和接口类：通过纯虚函数定义通用接口。</li>
+<li>访问控制：<code>public</code>、<code>protected</code>、<code>private</code> 控制成员可见性。</li>
+<li>构造&#x2F;析构函数：管理对象生命周期和资源释放。</li>
+</ul>
+<p>在 C++ 中，建议将接口与实现分离，使用头文件声明类、源文件实现逻辑，并结合智能指针和 RAII 管理资源。</p>
+<h2 id="实践建议"><a href="#实践建议" class="headerlink" title="实践建议"></a>实践建议</h2><ul>
+<li>从业务模型出发设计类，而不是从技术细节出发。</li>
+<li>使用接口和抽象层定义稳定契约，将实现细节封装在内部。</li>
+<li>将对象职责划分为单一且明确的领域行为。</li>
+<li>优先从组合和接口出发，再考虑是否需要继承。</li>
+<li>定期重构，保持类和模块边界清晰。</li>
+</ul>
+<h2 id="扩展阅读与学习路径"><a href="#扩展阅读与学习路径" class="headerlink" title="扩展阅读与学习路径"></a>扩展阅读与学习路径</h2><p>建议学习顺序：</p>
+<ol>
+<li>理解对象、类、方法、属性和构造函数。</li>
+<li>掌握继承、虚函数和多态实现机制。</li>
+<li>学习接口、抽象类和设计模式。</li>
+<li>结合 UML 设计对象模型和系统结构。</li>
+<li>使用 SOLID 原则和反模式知识指导设计。</li>
+</ol>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>OOP 是一种有效的编程范式，适用于大多数需要抽象复杂系统、提高复用性和可维护性的项目。面向对象的好处在于它提供了更清晰的结构、更易管理的模块和更强的扩展性，但前提是要正确应用封装、继承和多态，并避免过度设计。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="http://yearr107.top">Fan Li</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://pear107.github.io/2023/03/25/%E4%BB%80%E4%B9%88%E6%98%AF-OOP/">https://pear107.github.io/2023/03/25/%E4%BB%80%E4%B9%88%E6%98%AF-OOP/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://pear107.github.io" target="_blank">Pear107's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/C/">C++</a><a class="post-meta__tags" href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a><a class="post-meta__tags" href="/tags/C%E8%AF%AD%E8%A8%80/">C语言</a><a class="post-meta__tags" href="/tags/%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/">面向对象</a><a class="post-meta__tags" href="/tags/%E5%A4%9A%E6%80%81/">多态</a></div><div class="post_share"><div class="social-share" data-image="/img/wallhaven-m927y9.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2023/03/25/%E4%BB%80%E4%B9%88%E6%98%AF%E5%AF%B9%E8%B1%A1/" title="什么是对象"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">什么是对象</div></div></a></div><div class="next-post pull-right"><a href="/2023/03/25/C-%E5%92%8C-C-%E6%9C%89%E5%93%AA%E4%BA%9B%E4%B8%8D%E5%90%8C/" title="C 和 C 有哪些不同"><img class="cover" src="/img/wallhaven-m927y9.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">C 和 C 有哪些不同</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2023/03/25/C-%E5%8F%8B%E5%85%83%E5%87%BD%E6%95%B0%E5%92%8C%E5%8F%8B%E5%85%83%E7%B1%BB/" title="C 友元函数和友元类"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-25</div><div class="title">C 友元函数和友元类</div></div></a></div><div><a href="/2023/03/25/C-%E5%88%9D%E5%A7%8B%E5%8C%96%E5%88%97%E8%A1%A8/" title="C 初始化列表"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-25</div><div class="title">C 初始化列表</div></div></a></div><div><a href="/2023/03/25/C-%E9%87%8D%E8%BD%BD%E9%87%8D%E5%86%99%E9%87%8D%E5%AE%9A%E4%B9%89/" title="C 重载重写重定义"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-25</div><div class="title">C 重载重写重定义</div></div></a></div><div><a href="/2023/03/25/C-%E8%99%9A%E5%87%BD%E6%95%B0/" title="C 虚函数"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-25</div><div class="title">C 虚函数</div></div></a></div><div><a href="/2023/03/25/%E4%BB%80%E4%B9%88%E6%98%AF%E5%AF%B9%E8%B1%A1/" title="什么是对象"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-25</div><div class="title">什么是对象</div></div></a></div><div><a href="/2023/03/25/C-char-%E5%92%8C-string/" title="C char 和 string"><img class="cover" src="/img/wallhaven-m927y9.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2023-03-25</div><div class="title">C char 和 string</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/logo.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Fan Li</div><div class="author-info__description">Pear107 的博客</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">304</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">285</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/pear107"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/Pear107" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:1626104789@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS链接"><i class="fa fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B"><span class="toc-number">1.</span> <span class="toc-text">什么是面向对象编程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%89%B9%E6%80%A7"><span class="toc-number">2.</span> <span class="toc-text">OOP 的四大特性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%81%E8%A3%85"><span class="toc-number">2.1.</span> <span class="toc-text">封装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%A7%E6%89%BF"><span class="toc-number">2.2.</span> <span class="toc-text">继承</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%9A%E6%80%81"><span class="toc-number">2.3.</span> <span class="toc-text">多态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%BD%E8%B1%A1"><span class="toc-number">2.4.</span> <span class="toc-text">抽象</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E7%9A%84%E4%BC%98%E5%8A%BF"><span class="toc-number">3.</span> <span class="toc-text">OOP 的优势</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E7%9A%84%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-number">4.</span> <span class="toc-text">OOP 的应用场景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E5%9C%A8%E4%B8%8D%E5%90%8C%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E4%BD%93%E7%8E%B0"><span class="toc-number">5.</span> <span class="toc-text">OOP 在不同语言中的体现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99"><span class="toc-number">6.</span> <span class="toc-text">OOP 设计原则</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E5%8D%95%E7%A4%BA%E4%BE%8B"><span class="toc-number">7.</span> <span class="toc-text">简单示例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E7%9A%84%E5%B8%B8%E8%A7%81%E8%AF%AF%E5%8C%BA"><span class="toc-number">8.</span> <span class="toc-text">OOP 的常见误区</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#UML-%E4%B8%8E%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E5%BB%BA%E6%A8%A1"><span class="toc-number">9.</span> <span class="toc-text">UML 与面向对象建模</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E5%90%88%E4%BC%98%E4%BA%8E%E7%BB%A7%E6%89%BF"><span class="toc-number">10.</span> <span class="toc-text">组合优于继承</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E4%B8%8E%E5%85%B6%E4%BB%96%E8%8C%83%E5%BC%8F%E6%AF%94%E8%BE%83"><span class="toc-number">11.</span> <span class="toc-text">面向对象与其他范式比较</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8E%E8%BF%87%E7%A8%8B%E5%BC%8F%E7%BC%96%E7%A8%8B%E6%AF%94%E8%BE%83"><span class="toc-number">11.1.</span> <span class="toc-text">与过程式编程比较</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8E%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B%E6%AF%94%E8%BE%83"><span class="toc-number">11.2.</span> <span class="toc-text">与函数式编程比较</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E5%8F%8D%E6%A8%A1%E5%BC%8F"><span class="toc-number">12.</span> <span class="toc-text">OOP 反模式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OOP-%E5%9C%A8-C-%E4%B8%AD%E7%9A%84%E5%AE%9E%E7%8E%B0%E8%A6%81%E7%82%B9"><span class="toc-number">13.</span> <span class="toc-text">OOP 在 C++ 中的实现要点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E8%B7%B5%E5%BB%BA%E8%AE%AE"><span class="toc-number">14.</span> <span class="toc-text">实践建议</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A9%E5%B1%95%E9%98%85%E8%AF%BB%E4%B8%8E%E5%AD%A6%E4%B9%A0%E8%B7%AF%E5%BE%84"><span class="toc-number">15.</span> <span class="toc-text">扩展阅读与学习路径</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">16.</span> <span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="宝可梦软锁完全指南"/></a><div class="content"><a class="title" href="/2026/08/26/%E5%AE%9D%E5%8F%AF%E6%A2%A6%E8%BD%AF%E9%94%81%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" title="宝可梦软锁完全指南">宝可梦软锁完全指南</a><time datetime="2026-08-26T03:00:00.000Z" title="发表于 2026-08-26 11:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MediaWiki完全教程"/></a><div class="content"><a class="title" href="/2026/08/26/MediaWiki%E6%95%99%E7%A8%8B/" title="MediaWiki完全教程">MediaWiki完全教程</a><time datetime="2026-08-26T02:00:00.000Z" title="发表于 2026-08-26 10:00:00">2026-08-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="动物森友会日式岛屿完整规划指南"/></a><div class="content"><a class="title" href="/2026/08/23/animal-crossing-island-planning/" title="动物森友会日式岛屿完整规划指南">动物森友会日式岛屿完整规划指南</a><time datetime="2026-08-23T02:00:00.000Z" title="发表于 2026-08-23 10:00:00">2026-08-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GitBook使用教程"/></a><div class="content"><a class="title" href="/2026/08/18/GitBook%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="GitBook使用教程">GitBook使用教程</a><time datetime="2026-08-18T04:00:00.000Z" title="发表于 2026-08-18 12:00:00">2026-08-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全"><img src="/img/wallhaven-m927y9.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Wiki搭建方案大全"/></a><div class="content"><a class="title" href="/2026/08/18/Wiki%E6%90%AD%E5%BB%BA%E6%96%B9%E6%A1%88%E5%A4%A7%E5%85%A8/" title="Wiki搭建方案大全">Wiki搭建方案大全</a><time datetime="2026-08-18T03:00:00.000Z" title="发表于 2026-08-18 11:00:00">2026-08-18</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('/img/wallhaven-m927y9.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2023 - 2026 By Fan Li</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a><br/><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/">渝ICP备2023000637号-1</a></div><div class="footer_custom_text">Hosted by <a target="_blank" rel="external nofollow" href="https://pages.coding.me"><b>Coding Pages</b></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdmirror.com/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"></div><script type="text/javascript" src="/js/fairyDustCursor.js"></script><script type="text/javascript" src="/js/calendar.js"></script><script type="text/javascript" src="/js/languages.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
